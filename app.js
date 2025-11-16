@@ -25,7 +25,7 @@ var player2CurrentScore = document.querySelector('#player2CurrentScore')
 let player1TotalScoreUI= document.querySelector('#player1totalNumber')
 let player2TotalScoreUI= document.querySelector('#player2totalNumber')
 
-let winner = 20 ;
+let winner = 50 ;
 
 
 var player1CurrentScore = document.querySelector('#player1CurrentScore')
@@ -84,7 +84,14 @@ function holdDice(){
             player1CurrentScore.innerHTML = currentScore
 
             if(totalScorePlayer1 >= winner ){
+                if(player1Name === '' ||player1Name === null){
+                    
+                    alert(`player 1 is the winner`)
+            }else{
                 alert(`${player1Name} is the winner`)
+            }
+                 totalScorePlayer1 = 0; 
+                 totalScorePlayer2 = 0;
                  player1TotalScoreUI.innerHTML = 0
                  player2TotalScoreUI.innerHTML = 0
 
@@ -105,9 +112,17 @@ function holdDice(){
             player2CurrentScore.innerHTML = currentScore
 
              if(totalScorePlayer2 >= winner ){
+                
+            if(player2Name === '' ||player2Name === null){
+                    
+                    alert(`player 2 is the winner`)
+            }else{
                 alert(`${player2Name} is the winner`)
-                 player1TotalScoreUI.innerHTML = 0
-
+            }
+                 
+                player1TotalScoreUI.innerHTML = 0
+                  totalScorePlayer1 = 0; 
+                  totalScorePlayer2 = 0;
                  player2TotalScoreUI.innerHTML = 0
                 return
             }
